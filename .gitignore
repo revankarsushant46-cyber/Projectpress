@@ -1,0 +1,21 @@
+# Local configuration, secrets, databases, uploads, caches and build output.
+/.env
+/.env.*
+!/.env.example
+/.openai/
+/dist/
+/.wrangler/
+/node_modules/
+*.sqlite
+*.sqlite3
+*.sqlite-wal
+*.sqlite-shm
+*.db
+*.db-wal
+*.db-shm
+*.pem
+*.key
+*.p12
+*.pfx
+*.log
+__pycache__/
