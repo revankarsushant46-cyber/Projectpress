@@ -18,7 +18,7 @@ try{
   const page=await context.newPage(),errors=[];page.on('pageerror',e=>errors.push(e.message));await page.goto(address);await page.getByRole('heading',{name:'Project report',exact:true}).waitFor();
   await check(page,'dark');await capture(page,name+'-dark-presets');
   await page.locator('#themeToggle').click();await check(page,'light');await page.reload();await page.getByRole('heading',{name:'Project report',exact:true}).waitFor();await check(page,'light');await capture(page,name+'-light-presets');
-  await page.locator('#newPreset').click();await page.locator('#presetAdvanced summary').click();await page.locator('#presetTypeCustom summary').click();await check(page,'light');await capture(page,name+'-light-menu');
+  await page.locator('#newPreset').click();await page.locator('#presetAdvanced > summary').click();await page.locator('#presetTypeCustom summary').click();await check(page,'light');await capture(page,name+'-light-menu');
   await page.locator('#presetTypeOptions').getByRole('button',{name:'Poster',exact:true}).click();assert.equal(await page.locator('#presetType').inputValue(),'Poster');
   await choose(page,'presetEditorCustom','Microsoft Word');assert.equal(await page.locator('#presetEditor').inputValue(),'Microsoft Word');
   await choose(page,'presetUnitCustom','cm');assert.equal(await page.locator('#presetUnit').inputValue(),'cm');await page.locator('#cancelPreset').click();
@@ -34,4 +34,3 @@ try{
  }
  console.log('Desktop and mobile appearance, menus, synthetic generation, download and no egress passed.');
 }finally{await browser?.close();server.kill();}
-
