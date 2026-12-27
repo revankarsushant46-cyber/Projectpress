@@ -1,9 +1,42 @@
+<div align="center">
+
+<img src="client/logo.svg" alt="ProjectPress" width="72" />
+
 # ProjectPress
 
-**Template-aware project submission workspace.** Build editable reports and
-posters from reusable presets, original templates, project evidence and explicitly
-reviewed AI section plans. Keep work on-device and move it to an existing editor
-instead of replacing that editor.
+### From project evidence to editable submissions.
+
+A template-aware workspace for reusable academic report and poster formats, structured AI planning, and editable Office outputs.
+
+`JavaScript` · `Cloudflare D1 / Worker` · `Gemini` · `Canva REST`
+
+[Try it offline](#run-locally) · [What works](#what-works) · [Architecture](#application-architecture) · [Deployment boundaries](#integrating-a-private-deployment)
+
+</div>
+
+---
+
+Build editable reports and posters from reusable presets, original templates, project evidence and explicitly reviewed AI section plans. Keep workspace files on-device and move editable outputs to an existing editor instead of replacing that editor.
+
+## Workflow
+
+| Step | Interaction |
+| --- | --- |
+| 01 · Preset | Upload one template or a template pack, inspect size and structure, and review an editable outline. |
+| 02 · Evidence | Provide a project description and optional resources. Drafts stay in the browser. |
+| 03 · Plan | With explicit consent, a configured AI adapter can return a structured plan; review it rather than assuming it is accurate. |
+| 04 · Edit | Generate supported DOCX or PPTX outputs; optionally import an editable design through a configured Canva connection. |
+| 05 · Organize | Reopen drafts and finished documents in the local project library. |
+
+```text
+Template files → Local inspection → Preset
+                                      │
+ Project evidence → Draft → Reviewed section plan
+                                      │
+        Supported slots & images → DOCX / PPTX output
+                                      │
+        Local project library / Canva import (optional)
+```
 
 ## What works
 
